@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProScore Training Marketplace | Click-Through Prototype</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    padding: 24px 20px 60px;
+}
+
+.proto-bar {
+    max-width: 1400px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #151515;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 4px;
+}
+
+.proto-bar .title {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.proto-bar .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.proto-btn {
+    background: transparent;
+    border: 1px solid #666;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.proto-btn:hover { border-color: #7FCD00; color: #7FCD00; }
+.proto-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.screen-counter { font-size: 11px; color: #999; }
+
+.wireframe-container { max-width: 1400px; margin: 0 auto; }
+
+.screen {
+    display: none;
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.screen.active { display: block; }
+
+.screen-label {
+    background: #7FCD00;
+    color: black;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.screen-content { padding: 40px; }
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo-area { font-weight: bold; font-size: 16px; cursor: pointer; }
+
+.ur-branding {
+    font-size: 12px;
+    color: #666;
+    background: #f0f0f0;
+    padding: 4px 8px;
+    border-radius: 3px;
+}
+
+.flag {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px;
+    margin: 20px 0;
+    font-size: 12px;
+    color: #856404;
+    font-weight: 500;
+}
+
+.annotation {
+    background: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 12px;
+    margin: 16px 0;
+    font-size: 12px;
+    color: #1976d2;
+}
+
+.hero { text-align: center; margin-bottom: 40px; }
+
+.hero h1 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #000;
+}
+
+.hero p { font-size: 16px; color: #666; max-width: 600px; margin: 0 auto; }
+
+/* Bifurcation */
+.bifurcation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.path-card {
+    border: 2px solid #ddd;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.path-card:hover { border-color: #7FCD00; background: #fafafa; }
+
+.path-card h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.path-card p { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+.path-button, .cta-button {
+    display: inline-block;
+    background: #7FCD00;
+    color: black;
+    padding: 12px 28px;
+    border-radius: 24px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.path-button:hover, .cta-button:hover { background: #6ab800; }
+
+.cta-button { padding: 14px 40px; font-size: 15px; }
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab {
+    padding: 12px 0;
+    font-weight: 500;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.tab:hover { color: #000; }
+.tab.active { color: #000; border-bottom-color: #7FCD00; }
+
+/* Course cards */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.course-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+}
+
+.course-card:hover { border-color: #7FCD00; }
+
+.course-archetype {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #5F9A00;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.course-card h4 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: #000;
+}
+
+.course-card p { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.4; }
+
+.course-meta {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+}
+
+.course-button {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 1px solid #7FCD00;
+    color: #5F9A00;
+    padding: 8px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.course-button:hover { background: #7FCD00; color: black; }
+
+/* Calendar */
+.calendar-section {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.calendar-section h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: #666;
+    padding: 8px;
+}
+
+.calendar-date {
+    aspect-ratio: 1;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: white;
+}
+
+.calendar-date.available {
+    border-color: #7FCD00;
+    background: #f4fce8;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calendar-date.available:hover { background: #7FCD00; color: black; }
+.calendar-date.available.selected { background: #7FCD00; color: black; outline: 2px solid #5F9A00; }
+.calendar-date.booked { background: #e8f5e9; border-color: #4caf50; cursor: pointer; }
+.calendar-date.booked:hover { background: #c8e6c9; }
+.calendar-date.full { background: #f5f5f5; color: #999; cursor: not-allowed; }
+
+.calendar-legend { display: flex; gap: 20px; font-size: 12px; }
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 12px; height: 12px; border-radius: 2px; }
+
+.cta-section {
+    text-align: center;
+    padding: 40px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    margin-top: 40px;
+}
+
+.cta-section h3 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.cta-section p { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+.breadcrumb {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 20px;
+}
+
+.breadcrumb span { color: #5F9A00; cursor: pointer; font-weight: 500; }
+.breadcrumb span:hover { text-decoration: underline; }
+
+.column-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Forms */
+.form-block { max-width: 600px; }
+.form-block label.q { display: block; font-weight: 600; margin-bottom: 12px; font-size: 14px; }
+.form-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px; }
+.form-options label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+
+.text-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 16px;
+}
+
+.success-banner {
+    background: #f4fce8;
+    border: 1px solid #7FCD00;
+    border-radius: 4px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.success-banner h2 {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.footer-area {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+.footer-area a { color: #5F9A00; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<!-- PROTOTYPE CONTROL BAR -->
+<div class="proto-bar">
+    <div class="title">PROSCORE TRAINING MARKETPLACE | CLICK-THROUGH PROTOTYPE (LOFI)</div>
+    <div class="controls">
+        <span class="screen-counter" id="counter">Screen 1 of 9</span>
+        <button class="proto-btn" onclick="goBack()" id="backBtn" disabled>&larr; Back</button>
+        <button class="proto-btn" onclick="showScreen('s1')">Restart</button>
+        <button class="proto-btn" onclick="showScreen('s9')">Open Decisions</button>
+    </div>
+</div>
+
+<div class="wireframe-container">
+
+<!-- SCREEN 1: BIFURCATION -->
+<div class="screen active" id="s1">
+    <div class="screen-label">SCREEN 1: BIFURCATION ENTRY POINT</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="hero">
+            <h1>Professional Training for Your Team</h1>
+            <p>Choose your path to get started with equipment operator certification and safety training.</p>
+        </div>
+        <div class="bifurcation-grid">
+            <div class="path-card" onclick="showScreen('s2')">
+                <h3>I'm an Individual Learner</h3>
+                <p>Looking for fixed-schedule classes at our training facilities</p>
+                <button class="path-button">Browse Classes</button>
+            </div>
+            <div class="path-card" onclick="showScreen('s7')">
+                <h3>I'm a Site Lead</h3>
+                <p>Need on-site crew training for my team</p>
+                <button class="path-button">Request Training</button>
+            </div>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Positioning headlines for Path A and Path B are open. Currently using "infrastructure" framing (Path A) and "on-site crew" framing (Path B). Confirm final messaging with team.
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 2: PATH A - BUNDLES (default tab) -->
+<div class="screen" id="s2">
+    <div class="screen-label">SCREEN 2: PATH A - BUNDLES VIEW (Default Tab)</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Individual Learner</div>
+        <div class="hero">
+            <h1>Equipment Operator Training</h1>
+            <p>Professional certification and safety training delivered by United Academy.</p>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> UR endorsement placement: currently header and footer only. Additional presence open. Team to discuss.
+        </div>
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;margin:30px 0 16px;">How would you like to browse?</h3>
+        <div class="tabs">
+            <div class="tab active">Bundles (Recommended)</div>
+            <div class="tab" onclick="showScreen('s3')">Browse Full Catalog</div>
+            <div class="tab" onclick="showScreen('s4')">Help Me Choose</div>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-archetype">Solar Site Operator</div>
+                <h4>Site Readiness Bundle</h4>
+                <p>OSHA 10, Equipment Safety, Skid Steer, Rough Terrain Forklift</p>
+                <div class="course-meta">4 courses | 3-5 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Racking + Logistics Crew</div>
+                <h4>Core Installation Bundle</h4>
+                <p>OSHA 10, Core Safety, Rigging, Forklift, Telehandler</p>
+                <div class="course-meta">5 courses | 5-7 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Civil/Underground Crew</div>
+                <h4>Excavation Expert Bundle</h4>
+                <p>OSHA 10, Trenching, Excavator, Backhoe, Skid Steer, Telehandler</p>
+                <div class="course-meta">6 courses | 6-8 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Compliance Starter</div>
+                <h4>Foundational Safety</h4>
+                <p>OSHA 10, Equipment Safety Fundamentals</p>
+                <div class="course-meta">2 courses | 1-2 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Individual Course</div>
+                <h4>Skid Steer Operation</h4>
+                <p>Certification and hands-on training for skid steer equipment.</p>
+                <div class="course-meta">1 course | 1 day</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Individual Course</div>
+                <h4>Aerial Lift Safety (MEWP)</h4>
+                <p>OSHA-compliant training and certification for boom/scissor lifts.</p>
+                <div class="course-meta">1 course | 0.5 day</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+        </div>
+        <div class="annotation">
+            <strong>Prototype note:</strong> All "View Details" buttons route to the Skid Steer detail screen as the representative example.
+        </div>
+        <div class="footer-area">
+            <p>ProScore Powered By United Rentals</p>
+            <p>Training delivered by United Academy | <a href="#">Learn More</a> | <a href="#">Support</a></p>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 3: PATH A - BROWSE CATALOG -->
+<div class="screen" id="s3">
+    <div class="screen-label">SCREEN 3: PATH A - BROWSE FULL CATALOG</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Individual Learner</div>
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:20px;margin-bottom:16px;">All Available Courses</h3>
+        <div class="tabs">
+            <div class="tab" onclick="showScreen('s2')">Bundles (Recommended)</div>
+            <div class="tab active">Browse Full Catalog</div>
+            <div class="tab" onclick="showScreen('s4')">Help Me Choose</div>
+        </div>
+        <div class="courses-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="course-card">
+                <div class="course-archetype">Safety</div>
+                <h4>OSHA 10-Hour</h4>
+                <p>Construction safety fundamentals</p>
+                <div class="course-meta">1 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Safety</div>
+                <h4>Fall Protection</h4>
+                <p>Fall hazard identification &amp; prevention</p>
+                <div class="course-meta">0.5 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Equipment</div>
+                <h4>Skid Steer Operation</h4>
+                <p>Hands-on operator certification</p>
+                <div class="course-meta">1 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Equipment</div>
+                <h4>Excavator / Backhoe</h4>
+                <p>Earth-moving equipment operation</p>
+                <div class="course-meta">1.5 days</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Equipment</div>
+                <h4>Rough Terrain Forklift</h4>
+                <p>All-terrain lift operation &amp; safety</p>
+                <div class="course-meta">1 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Equipment</div>
+                <h4>Aerial Lift (MEWP)</h4>
+                <p>Boom &amp; scissor lift certification</p>
+                <div class="course-meta">0.5 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Rigging</div>
+                <h4>Rigging &amp; Load Control</h4>
+                <p>Safe load handling &amp; sling techniques</p>
+                <div class="course-meta">1 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Specialized</div>
+                <h4>Trenching &amp; Excavation</h4>
+                <p>Confined space &amp; trench safety</p>
+                <div class="course-meta">0.5 day</div>
+                <button class="course-button" onclick="showScreen('s5')">Details</button>
+            </div>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Full UR course list not yet finalized. Placeholder courses shown. Confirm final catalog from UR SME (Clint C.) before design handoff.
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 4: PATH A - HELP ME CHOOSE -->
+<div class="screen" id="s4">
+    <div class="screen-label">SCREEN 4: PATH A - HELP ME CHOOSE (Quiz)</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Individual Learner</div>
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:20px;margin-bottom:12px;">Help Me Choose</h3>
+        <p style="color:#666;margin-bottom:30px;">Answer a few quick questions, and we'll recommend the best training for your goals.</p>
+        <div class="tabs">
+            <div class="tab" onclick="showScreen('s2')">Bundles (Recommended)</div>
+            <div class="tab" onclick="showScreen('s3')">Browse Full Catalog</div>
+            <div class="tab active">Help Me Choose</div>
+        </div>
+        <div class="form-block">
+            <label class="q">What is your primary job role?</label>
+            <div class="form-options">
+                <label><input type="radio" name="role"> Site Lead / Supervisor</label>
+                <label><input type="radio" name="role"> Equipment Operator</label>
+                <label><input type="radio" name="role" checked> Apprentice / Entry-Level</label>
+                <label><input type="radio" name="role"> Safety/Compliance Lead</label>
+            </div>
+            <label class="q">What type of projects does your team work on?</label>
+            <div class="form-options">
+                <label><input type="checkbox" checked> Solar / Renewable Energy</label>
+                <label><input type="checkbox"> Civil / Excavation / Utilities</label>
+                <label><input type="checkbox"> Racking / Installation</label>
+                <label><input type="checkbox"> General Construction</label>
+            </div>
+            <label class="q">What is your primary goal?</label>
+            <div class="form-options">
+                <label><input type="radio" name="goal" checked> Get baseline safety certification</label>
+                <label><input type="radio" name="goal"> Operate specific equipment</label>
+                <label><input type="radio" name="goal"> Complete a full role bundle</label>
+            </div>
+            <button class="path-button" onclick="showScreen('s4b')">See Recommendations</button>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Quiz logic and recommendation rules to be defined during development. Consider integration with apprenticeship/user profile data if available.
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 4B: QUIZ RESULTS -->
+<div class="screen" id="s4b">
+    <div class="screen-label">SCREEN 4B: PATH A - QUIZ RECOMMENDATIONS</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Individual Learner / <span onclick="showScreen('s4')">Help Me Choose</span></div>
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:20px;margin-bottom:12px;">Recommended For You</h3>
+        <p style="color:#666;margin-bottom:30px;">Based on your answers: Apprentice working on solar projects, seeking baseline certification.</p>
+        <div class="courses-grid" style="grid-template-columns:repeat(2,1fr);max-width:900px;">
+            <div class="course-card" style="border:2px solid #7FCD00;">
+                <div class="course-archetype">Best Match</div>
+                <h4>Compliance Starter: Foundational Safety</h4>
+                <p>OSHA 10, Equipment Safety Fundamentals. The standard entry point for apprentices and new site workers.</p>
+                <div class="course-meta">2 courses | 1-2 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+            <div class="course-card">
+                <div class="course-archetype">Next Step</div>
+                <h4>Solar Site Operator: Site Readiness Bundle</h4>
+                <p>Adds Skid Steer and Rough Terrain Forklift when you're ready to operate equipment.</p>
+                <div class="course-meta">4 courses | 3-5 days</div>
+                <button class="course-button" onclick="showScreen('s5')">View Details</button>
+            </div>
+        </div>
+        <div class="annotation">
+            <strong>Prototype note:</strong> Static example output. Real recommendations driven by quiz logic (TBD).
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 5: COURSE DETAIL + CALENDAR -->
+<div class="screen" id="s5">
+    <div class="screen-label">SCREEN 5: PATH A - COURSE DETAIL WITH CALENDAR</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Individual Learner / <span onclick="showScreen('s2')">Bundles</span> / Skid Steer Operation</div>
+        <div style="margin-bottom:30px;">
+            <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:24px;margin-bottom:12px;">Skid Steer Operation</h3>
+            <p style="color:#666;margin-bottom:8px;">Hands-on training and certification for safe skid steer equipment operation.</p>
+            <p style="font-size:14px;color:#999;">Delivered by United Academy | Facility &amp; On-Site Available</p>
+        </div>
+        <div class="column-2">
+            <div>
+                <h4 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;">Course Includes</h4>
+                <ul style="font-size:14px;color:#666;line-height:1.8;margin-left:20px;">
+                    <li>Equipment familiarization</li>
+                    <li>Safety protocols &amp; hazard identification</li>
+                    <li>Hands-on operation (8 hours)</li>
+                    <li>Certification exam</li>
+                    <li>Portable credential (valid nationwide)</li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;">Class Details</h4>
+                <p style="font-size:14px;margin-bottom:8px;"><strong>Duration:</strong> 1 full day</p>
+                <p style="font-size:14px;margin-bottom:8px;"><strong>Class Size:</strong> 4-12 participants</p>
+                <p style="font-size:14px;margin-bottom:8px;"><strong>Location:</strong> United Academy facility (Regional) or On-Site</p>
+                <p style="font-size:14px;"><strong>Certification:</strong> Recognized nationally</p>
+            </div>
+        </div>
+        <div class="calendar-section">
+            <h3>Available Sessions</h3>
+            <p style="font-size:13px;color:#666;margin-bottom:16px;">Select an available date, then register below.</p>
+            <p style="font-size:12px;font-weight:bold;color:#000;margin-bottom:8px;">June 2026</p>
+            <div class="calendar-grid">
+                <div class="calendar-day-header">Sun</div>
+                <div class="calendar-day-header">Mon</div>
+                <div class="calendar-day-header">Tue</div>
+                <div class="calendar-day-header">Wed</div>
+                <div class="calendar-day-header">Thu</div>
+                <div class="calendar-day-header">Fri</div>
+                <div class="calendar-day-header">Sat</div>
+                <div class="calendar-date" style="color:#ccc;">31</div>
+                <div class="calendar-date">1</div>
+                <div class="calendar-date">2</div>
+                <div class="calendar-date available" onclick="selectDate(this)">3</div>
+                <div class="calendar-date">4</div>
+                <div class="calendar-date booked" onclick="selectDate(this)">5</div>
+                <div class="calendar-date">6</div>
+                <div class="calendar-date">7</div>
+                <div class="calendar-date">8</div>
+                <div class="calendar-date">9</div>
+                <div class="calendar-date available" onclick="selectDate(this)">10</div>
+                <div class="calendar-date available" onclick="selectDate(this)">11</div>
+                <div class="calendar-date">12</div>
+                <div class="calendar-date full">13</div>
+                <div class="calendar-date">14</div>
+                <div class="calendar-date">15</div>
+                <div class="calendar-date">16</div>
+                <div class="calendar-date">17</div>
+                <div class="calendar-date booked" onclick="selectDate(this)">18</div>
+                <div class="calendar-date available" onclick="selectDate(this)">19</div>
+                <div class="calendar-date">20</div>
+                <div class="calendar-date">21</div>
+                <div class="calendar-date">22</div>
+                <div class="calendar-date">23</div>
+                <div class="calendar-date">24</div>
+                <div class="calendar-date">25</div>
+                <div class="calendar-date">26</div>
+                <div class="calendar-date">27</div>
+            </div>
+            <div class="calendar-legend">
+                <div class="legend-item"><div class="legend-dot" style="border:1px solid #7FCD00;background:#f4fce8;"></div><span>Available</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#e8f5e9;border:1px solid #4caf50;"></div><span>Some Spots Remaining</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:#f5f5f5;"></div><span>Full / Unavailable</span></div>
+            </div>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Calendar manually populated from UR-provided schedule (no API). Availability states depend on UR class minimums and cancellation policy, both unresolved.
+        </div>
+        <div class="cta-section">
+            <h3>Ready to Register?</h3>
+            <p id="selected-date-label">Select a date above, or contact our team with questions.</p>
+            <button class="cta-button" onclick="showScreen('s6')">Register Interest</button>
+            <p style="margin-top:16px;font-size:13px;"><a href="#" style="color:#5F9A00;" onclick="showScreen('s7');return false;">Need training for a whole crew? Request on-site training instead.</a></p>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> No price display per current direction. CTA label open: "Register Interest" vs "Contact Sales" vs other. Approve final label.
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 6: PATH A - REGISTRATION FORM -->
+<div class="screen" id="s6">
+    <div class="screen-label">SCREEN 6: PATH A - INTEREST / REGISTRATION FORM</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / <span onclick="showScreen('s5')">Skid Steer Operation</span> / Register</div>
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:24px;margin-bottom:8px;">Register Interest</h3>
+        <p style="color:#666;margin-bottom:30px;">Skid Steer Operation | June 10, 2026 | United Academy Facility</p>
+        <div class="form-block">
+            <label class="q">Full Name</label>
+            <input type="text" class="text-input" placeholder="First and last name">
+            <label class="q">Company</label>
+            <input type="text" class="text-input" placeholder="Company name">
+            <label class="q">Email</label>
+            <input type="text" class="text-input" placeholder="you@company.com">
+            <label class="q">Phone</label>
+            <input type="text" class="text-input" placeholder="(555) 555-5555">
+            <label class="q">Preferred Date</label>
+            <input type="text" class="text-input" value="June 10, 2026">
+            <button class="cta-button" onclick="showScreen('s6b')" style="margin-top:8px;">Submit Registration</button>
+        </div>
+        <div class="annotation">
+            <strong>Backend note:</strong> Form data flows into master tracking spreadsheet per the manual coordination workflow. ProScore confirms receipt and sets scheduling expectations.
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 6B: CONFIRMATION -->
+<div class="screen" id="s6b">
+    <div class="screen-label">SCREEN 6B: PATH A - CONFIRMATION</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="success-banner">
+            <h2>You're Registered!</h2>
+            <p style="font-size:14px;color:#666;">Skid Steer Operation | June 10, 2026</p>
+        </div>
+        <div style="max-width:600px;">
+            <h4 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;">What Happens Next</h4>
+            <ol style="font-size:14px;color:#666;line-height:2;margin-left:20px;">
+                <li>You'll receive a confirmation email shortly</li>
+                <li>Our team confirms session details within 2 business days</li>
+                <li>Calendar invite with date, time, and location follows</li>
+                <li>Reminder sent before your class</li>
+            </ol>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Confirmation timing language ("2 business days") is placeholder. Tie to actual manual coordination SLA with UR. Also pending: what happens if class minimum isn't met (cancel vs reschedule, who notifies).
+        </div>
+        <div style="margin-top:30px;">
+            <button class="path-button" onclick="showScreen('s2')">Browse More Training</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 7: PATH B - ON-SITE REQUEST -->
+<div class="screen" id="s7">
+    <div class="screen-label">SCREEN 7: PATH B - ON-SITE CREW TRAINING REQUEST</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="breadcrumb"><span onclick="showScreen('s1')">Home</span> / Site Lead</div>
+        <div class="hero">
+            <h1>On-Site Training for Your Crew</h1>
+            <p>Trainers come to your job site. Tell us about your crew and project, and we'll build a training plan.</p>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Path B headline framing open. Quote-based, no price display. On-site delivery surcharge from UR unresolved.
+        </div>
+        <div class="form-block" style="margin:0 auto;">
+            <label class="q">Company / Project Name</label>
+            <input type="text" class="text-input" placeholder="Company or project">
+            <label class="q">Job Site Location</label>
+            <input type="text" class="text-input" placeholder="City, State">
+            <label class="q">Crew Size</label>
+            <div class="form-options">
+                <label><input type="radio" name="crew"> 4-10</label>
+                <label><input type="radio" name="crew" checked> 11-25</label>
+                <label><input type="radio" name="crew"> 26-50</label>
+                <label><input type="radio" name="crew"> 50+</label>
+            </div>
+            <label class="q">Training Needed</label>
+            <div class="form-options">
+                <label><input type="checkbox" checked> OSHA 10 / Safety Fundamentals</label>
+                <label><input type="checkbox" checked> Skid Steer</label>
+                <label><input type="checkbox"> Excavator / Backhoe</label>
+                <label><input type="checkbox"> Forklift / Telehandler</label>
+                <label><input type="checkbox"> Aerial Lift (MEWP)</label>
+                <label><input type="checkbox"> Not sure - help me scope it</label>
+            </div>
+            <label class="q">Target Timeframe</label>
+            <input type="text" class="text-input" placeholder="e.g., Within 4 weeks">
+            <button class="cta-button" onclick="showScreen('s7b')">Request a Training Plan</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 7B: PATH B CONFIRMATION -->
+<div class="screen" id="s7b">
+    <div class="screen-label">SCREEN 7B: PATH B - REQUEST CONFIRMATION</div>
+    <div class="screen-content">
+        <div class="header">
+            <div class="logo-area" onclick="showScreen('s1')">ProScore</div>
+            <div class="ur-branding">Powered By United Rentals</div>
+        </div>
+        <div class="success-banner">
+            <h2>Request Received</h2>
+            <p style="font-size:14px;color:#666;">Our team will reach out with a tailored training plan and quote.</p>
+        </div>
+        <div style="max-width:600px;">
+            <h4 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:16px;margin-bottom:16px;">What Happens Next</h4>
+            <ol style="font-size:14px;color:#666;line-height:2;margin-left:20px;">
+                <li>A ProScore training coordinator reviews your request</li>
+                <li>We confirm trainer and date availability for your site</li>
+                <li>You receive a training plan and quote</li>
+                <li>Once approved, we schedule and send calendar invites to your crew</li>
+            </ol>
+        </div>
+        <div class="flag">
+            <strong>FLAG:</strong> Quote turnaround SLA, pricing posture, and on-site surcharge all unresolved. "What happens next" copy is placeholder until manual workflow timing is confirmed with UR.
+        </div>
+        <div style="margin-top:30px;">
+            <button class="path-button" onclick="showScreen('s1')">Back to Start</button>
+        </div>
+    </div>
+</div>
+
+<!-- SCREEN 9: OPEN DECISIONS -->
+<div class="screen" id="s9" style="background:#fff8e1;">
+    <div class="screen-label" style="background:#ffc107;">REFERENCE: OPEN DECISIONS TO RESOLVE</div>
+    <div class="screen-content">
+        <h3 style="font-family:'Roboto',sans-serif;font-weight:700;font-size:18px;margin-bottom:16px;">These decisions shape design, copy, and workflow:</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>1. Positioning Headlines</strong><br>
+                <span style="font-size:13px;color:#666;">Path A and Path B messaging. "Operator-readiness infrastructure" vs "discounted training seats" framing unresolved.</span>
+            </div>
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>2. UR Branding Prominence</strong><br>
+                <span style="font-size:13px;color:#666;">Currently header + footer. Additional presence in body, course detail, or certificates open. Owned by Jac, team discussion pending.</span>
+            </div>
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>3. Full UR Course Catalog</strong><br>
+                <span style="font-size:13px;color:#666;">Placeholder courses throughout. Final list pending from Clint C. (UR SME).</span>
+            </div>
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>4. CTA Label</strong><br>
+                <span style="font-size:13px;color:#666;">No price display confirmed. "Register Interest" / "Request a Training Plan" used as approachable alternatives to "Contact Sales." Approve final labels.</span>
+            </div>
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>5. Cancellation / Minimum Headcount</strong><br>
+                <span style="font-size:13px;color:#666;">UR class minimums, cancellation fees, and advance booking windows unresolved. Affects calendar states and confirmation copy.</span>
+            </div>
+            <div style="border-left:4px solid #ff9800;padding-left:16px;">
+                <strong>6. Quiz Logic</strong><br>
+                <span style="font-size:13px;color:#666;">"Help Me Choose" recommendation rules to be defined. Scope for dev phase.</span>
+            </div>
+        </div>
+        <div style="margin-top:30px;">
+            <button class="path-button" onclick="showScreen('s1')">Back to Prototype</button>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+const screenOrder = ['s1','s2','s3','s4','s4b','s5','s6','s6b','s7','s7b','s9'];
+const screenNames = {
+    s1: 'Screen 1: Bifurcation',
+    s2: 'Screen 2: Path A Bundles',
+    s3: 'Screen 3: Path A Catalog',
+    s4: 'Screen 4: Help Me Choose',
+    s4b: 'Screen 4B: Recommendations',
+    s5: 'Screen 5: Course Detail',
+    s6: 'Screen 6: Registration',
+    s6b: 'Screen 6B: Confirmation',
+    s7: 'Screen 7: Path B Request',
+    s7b: 'Screen 7B: Path B Confirmation',
+    s9: 'Open Decisions'
+};
+
+let history = ['s1'];
+
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (history[history.length - 1] !== id) history.push(id);
+    updateBar(id);
+    window.scrollTo({ top: 0 });
+}
+
+function goBack() {
+    if (history.length > 1) {
+        history.pop();
+        const prev = history[history.length - 1];
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(prev).classList.add('active');
+        updateBar(prev);
+        window.scrollTo({ top: 0 });
+    }
+}
+
+function updateBar(id) {
+    document.getElementById('counter').textContent = screenNames[id] || id;
+    document.getElementById('backBtn').disabled = history.length <= 1;
+}
+
+function selectDate(el) {
+    document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('selected-date-label').textContent =
+        'Selected: June ' + el.textContent.trim() + ', 2026. Register below to hold your spot.';
+}
+</script>
+
+</body>
+</html>
